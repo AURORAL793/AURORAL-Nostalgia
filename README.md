@@ -4,7 +4,7 @@
 
 [![Civitai](https://img.shields.io/badge/Civitai-AURORAL%20Nostalgia-1971c2)](https://civitai.com/models/3001800)
 [![Krea 2](https://img.shields.io/badge/Base%20Model-Krea%202-7048e8)](https://civitai.com/models/3001800)
-[![Version](https://img.shields.io/badge/Latest%20free-v1.1-2f9e44)](../../releases/tag/v1.1)
+[![Version](https://img.shields.io/badge/Latest%20free-v1.1-2f9e44)](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/tag/v1.1)
 
 极光旧梦不改变你画面里的角色与构图，只改变**光怎么落在画面上**：暖调定向光、金色轮廓光、柔和泛光、更丰富的中间调过渡，最后收一层细腻胶片颗粒。二次元、半写实、写实人像都能用——写 `cel shading` 出动漫，写 `photograph` 出写实摄影感。
 
@@ -12,8 +12,8 @@
 
 | 版本 | 发布 | 定位 | 下载 |
 | --- | --- | --- | --- |
-| **v1.1**（推荐） | 2026-10-25 | 双风格；修复 v1.0 的服饰偏移，摄影光感更强 | **[⬇ 下载 v1.1](../../releases/tag/v1.1)** |
-| **v1.0** | 2026-10-14 | 初版双风格（保留存档，用于复现旧图） | **[⬇ 下载 v1.0](../../releases/tag/v1.0)** |
+| **v1.1**（推荐） | 2026-10-25 | 双风格；修复 v1.0 的服饰偏移，摄影光感更强 | **[⬇ 下载 v1.1](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/tag/v1.1)** |
+| **v1.0** | 2026-10-14 | 初版双风格（保留存档，用于复现旧图） | **[⬇ 下载 v1.0](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/tag/v1.0)** |
 
 每个 Release 内提供 **rank128 完整权重**（872 MB，设计与官方样图即以此生成），并附 SHA-256。rank64 / rank32 / rank16 轻量档请在 [Civitai 模型页](https://civitai.com/models/3001800) 对应版本下载。
 
@@ -123,7 +123,7 @@ soft even frontal fill light on the face, both eyes clearly lit and visible, no 
 
 **AURORAL Nostalgia** is a Krea 2 LoRA that lays a cinematic light pass and a vintage film grade over your image — warm directional light, golden rim light, soft bloom, richer mid-tones and a fine analogue grain — while leaving subject and composition untouched.
 
-- **Downloads:** [v1.1 (recommended)](../../releases/tag/v1.1) · [v1.0](../../releases/tag/v1.0) — full rank128 weights (872 MB) with SHA-256.
+- **Downloads:** [v1.1 (recommended)](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/tag/v1.1) · [v1.0](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/tag/v1.0) — full rank128 weights (872 MB) with SHA-256.
 - **Setup:** base `krea2_turbo_nvfp4`, text encoder `qwen3vl_4b_fp8_scaled` (`type=krea2`), VAE `qwen_image_vae`, `LoraLoaderModelOnly`, strength 1.0 (or 1.3–1.5 for stronger glow).
 - **Sampling:** euler / simple, 10 steps, CFG 1.0, 1024 px short side. Keep CFG at 1.0 — Turbo checkpoints overexpose above it.
 - **Prompting:** write long-form content prompts (subject → framing → light → background → colour → style). A declared style wins over the LoRA; stacking style tags dilutes it.
