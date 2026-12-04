@@ -27,6 +27,11 @@
 
 > GitHub 不允许 Release 附件名带中文和括号（会被替换成 `.`），所以 Release 里用 ASCII 文件名；文件内容与 Civitai 原文件**完全一致**（SHA-256 相同）。想用回原名 `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`，下载后重命名即可。
 
+**直链下载**（可直接右键另存 / 下载器续传）：
+
+- v1.1 — <https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.1/krea2_auroraNostalgia-AURORAL-1.1.safetensors>
+- v1.0 — <https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.0/krea2_auroraNostalgia-AURORAL-1.0.safetensors>
+
 ## 30 秒上手
 
 1. 把 `.safetensors` 放进 `ComfyUI/models/loras/`（可建子目录，如 `Krea 2专属模型/`），刷新列表。
