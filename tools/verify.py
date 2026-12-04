@@ -18,15 +18,16 @@ from pathlib import Path
 
 # 归一化名 -> (字节数或 None, SHA-256, 标签)
 EXPECTED = {
+    # 完整权重
     "krea2auroranostalgiaaurora11safetensors": (914_160_680, "3E25BACBDF7754DCDEF750B16A79C76C1C095E7593C1DECAC9B0C8B8B5353238", "v1.1 rank128"),
     "krea2auroranostalgiaaurora10safetensors": (914_160_720, "8E0A3C3145FBFC0E012E495F8A37D61A938151F35BE6D899C658092C106FBC7C", "v1.0 rank128"),
-    # Civitai 轻量档（只校验哈希前 16 位）
-    "krea2auroranostalgiaaurora11rank64svdsafetensors": (None, "19CE3C410EF870FD", "v1.1 rank64"),
-    "krea2auroranostalgiaaurora11rank32svdsafetensors": (None, "F4071EDBCFCD5E81", "v1.1 rank32"),
-    "krea2auroranostalgiaaurora11rank16svdsafetensors": (None, "B37B9749E50506E3", "v1.1 rank16"),
-    "krea2auroranostalgiaaurora10rank64svdsafetensors": (None, "460A19B62B95A0B9", "v1.0 rank64"),
-    "krea2auroranostalgiaaurora10rank32svdsafetensors": (None, "22F491BC09438076", "v1.0 rank32"),
-    "krea2auroranostalgiaaurora10rank16svdsafetensors": (None, "7EAD87FB1618B277", "v1.0 rank16"),
+    # 轻量档
+    "krea2auroranostalgiaaurora11rank64svdsafetensors": (457_112_240, "19CE3C410EF870FD5EA7BC2D77D5A0D49BA5EA6AD53B332CB23B517D293DD064", "v1.1 rank64"),
+    "krea2auroranostalgiaaurora11rank32svdsafetensors": (228_587_984, "F4071EDBCFCD5E8146299461110306F1D732A0FE69BBCE0C61259A69F4880589", "v1.1 rank32"),
+    "krea2auroranostalgiaaurora11rank16svdsafetensors": (114_325_504, "B37B9749E50506E3BE353483DF59098A23B8B7DF3D173B0E3437E3032F35C8A9", "v1.1 rank16"),
+    "krea2auroranostalgiaaurora10rank64svdsafetensors": (457_112_128, "460A19B62B95A0B955404840536A4765F211439CF8B6D3DCA8177C1C1DD16E5C", "v1.0 rank64"),
+    "krea2auroranostalgiaaurora10rank32svdsafetensors": (228_587_840, "22F491BC09438076D1A083BD84A61070582C047B28DA59A60EBA5AC4C5595E3D", "v1.0 rank32"),
+    "krea2auroranostalgiaaurora10rank16svdsafetensors": (114_325_360, "7EAD87FB1618B27747452B7C176CBDD8BACBD1E2F3A4EB3E3F572474C583AD67", "v1.0 rank16"),
 }
 
 

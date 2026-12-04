@@ -62,6 +62,8 @@ VAELoader(qwen_image_vae)
 
 ## 5. 显存与档位
 
+四个档位都在本仓库 Release 里可直接下载（见 [README 下载表](../README.md#下载)）。
+
 | 档位 | 体积 | 适合 |
 | --- | --- | --- |
 | rank128 | 872 MB | 8G 以上显存，大图 / 特写 |

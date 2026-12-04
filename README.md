@@ -19,18 +19,22 @@
 | **v1.1**（推荐） | 2026-10-25 | 双风格；修复 v1.0 的服饰偏移，摄影光感更强 | **[⬇ 下载 v1.1](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/tag/v1.1)** |
 | **v1.0** | 2026-10-14 | 初版双风格（保留存档，用于复现旧图） | **[⬇ 下载 v1.0](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/tag/v1.0)** |
 
-每个 Release 内提供 **rank128 完整权重**（872 MB，设计与官方样图即以此生成），并附 SHA-256。rank64 / rank32 / rank16 轻量档请在 [Civitai 模型页](https://civitai.com/models/3001800) 对应版本下载。
+每个版本提供 **4 个档位**（内容与用法相同，只差 LoRA rank，**只加载一个文件**）：
 
-- Release 文件：`krea2_auroraNostalgia-AURORAL-1.1.safetensors`（914,160,680 字节）
-- Release 文件：`krea2_auroraNostalgia-AURORAL-1.0.safetensors`（914,160,720 字节）
-- 完整哈希与校验方法见 [docs/checksums.md](docs/checksums.md)
+| 版本 | 档位 | Release 文件 | 大小 | 直链 |
+| --- | --- | --- | --- | --- |
+| **v1.1** | rank128（完整，官方样图用） | `krea2_auroraNostalgia-AURORAL-1.1.safetensors` | 872 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.1/krea2_auroraNostalgia-AURORAL-1.1.safetensors) |
+| v1.1 | rank64 | `krea2_auroraNostalgia-AURORAL-1.1_rank64_svd.safetensors` | 436 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.1/krea2_auroraNostalgia-AURORAL-1.1_rank64_svd.safetensors) |
+| v1.1 | rank32 | `krea2_auroraNostalgia-AURORAL-1.1_rank32_svd.safetensors` | 218 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.1/krea2_auroraNostalgia-AURORAL-1.1_rank32_svd.safetensors) |
+| v1.1 | rank16 | `krea2_auroraNostalgia-AURORAL-1.1_rank16_svd.safetensors` | 109 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.1/krea2_auroraNostalgia-AURORAL-1.1_rank16_svd.safetensors) |
+| **v1.0** | rank128（完整） | `krea2_auroraNostalgia-AURORAL-1.0.safetensors` | 872 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.0/krea2_auroraNostalgia-AURORAL-1.0.safetensors) |
+| v1.0 | rank64 | `krea2_auroraNostalgia-AURORAL-1.0_rank64_svd.safetensors` | 436 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.0/krea2_auroraNostalgia-AURORAL-1.0_rank64_svd.safetensors) |
+| v1.0 | rank32 | `krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors` | 218 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.0/krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors) |
+| v1.0 | rank16 | `krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors` | 109 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.0/krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors) |
 
-> GitHub 不允许 Release 附件名带中文和括号（会被替换成 `.`），所以 Release 里用 ASCII 文件名；文件内容与 Civitai 原文件**完全一致**（SHA-256 相同）。想用回原名 `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`，下载后重命名即可。
+**档位怎么选**：rank128 大图 / 特写；rank64 日常推荐（肉眼几乎无差）；rank32 低显存 / 批量；rank16 草稿。四档浓度一致，`strength_model` 都填 1.0。完整 SHA-256 与校验方法见 [docs/checksums.md](docs/checksums.md)。
 
-**直链下载**（可直接右键另存 / 下载器续传）：
-
-- v1.1 — <https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.1/krea2_auroraNostalgia-AURORAL-1.1.safetensors>
-- v1.0 — <https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.0/krea2_auroraNostalgia-AURORAL-1.0.safetensors>
+> GitHub 不允许 Release 附件名带中文和括号（会被替换成 `.`），所以 Release 用 ASCII 文件名；内容与 Civitai 原文件**完全一致**（SHA-256 已逐个核对）。想用回原名 `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`，下载后重命名即可。
 
 ## 30 秒上手
 
