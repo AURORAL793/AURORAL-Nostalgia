@@ -1,0 +1,16 @@
+# 模型权重不进仓库（通过 GitHub Releases 分发）
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
