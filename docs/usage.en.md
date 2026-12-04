@@ -4,10 +4,12 @@ AURORAL Nostalgia · 极光旧梦 — a Krea 2 LoRA that adds a cinematic light 
 
 ## Files
 
-| Version | File | Size | SHA-256 |
+| Version | File (release name) | Size | SHA-256 |
 | --- | --- | --- | --- |
-| v1.1 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors` | 914,160,680 B | `3E25BACBDF7754DCDEF750B16A79C76C1C095E7593C1DECAC9B0C8B8B5353238` |
-| v1.0 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.0.safetensors` | 914,160,720 B | `8E0A3C3145FBFC0E012E495F8A37D61A938151F35BE6D899C658092C106FBC7C` |
+| v1.1 | `krea2_auroraNostalgia-AURORAL-1.1.safetensors` | 914,160,680 B | `3E25BACBDF7754DCDEF750B16A79C76C1C095E7593C1DECAC9B0C8B8B5353238` |
+| v1.0 | `krea2_auroraNostalgia-AURORAL-1.0.safetensors` | 914,160,720 B | `8E0A3C3145FBFC0E012E495F8A37D61A938151F35BE6D899C658092C106FBC7C` |
+
+Release assets use ASCII names because GitHub replaces non-ASCII characters and parentheses with dots; the bytes are identical to the Civitai originals (`krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`). Rename after download if you prefer the original name.
 
 Both are the full rank128 weights. rank64 / 32 / 16 tiers are available on the [Civitai model page](https://civitai.com/models/3001800).
 

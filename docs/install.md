@@ -9,7 +9,7 @@
 | 底模 | `krea2_turbo_nvfp4.safetensors` | `ComfyUI/models/diffusion_models/` |
 | 文本编码器 | `qwen3vl_4b_fp8_scaled.safetensors` | `ComfyUI/models/text_encoders/` |
 | VAE | `qwen_image_vae.safetensors` | `ComfyUI/models/vae/` |
-| **本 LoRA** | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors` | `ComfyUI/models/loras/` |
+| **本 LoRA** | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`（Release 下载的 ASCII 文件名：`krea2_auroraNostalgia-AURORAL-1.1.safetensors`，内容相同） | `ComfyUI/models/loras/` |
 
 把 LoRA 放进 `models/loras/` 后（可以建子目录，如 `models/loras/Krea 2专属模型/`），在 ComfyUI 页面点刷新，LoRA 下拉框里就会出现。
 

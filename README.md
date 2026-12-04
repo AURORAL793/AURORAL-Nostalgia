@@ -8,6 +8,10 @@
 
 极光旧梦不改变你画面里的角色与构图，只改变**光怎么落在画面上**：暖调定向光、金色轮廓光、柔和泛光、更丰富的中间调过渡，最后收一层细腻胶片颗粒。二次元、半写实、写实人像都能用——写 `cel shading` 出动漫，写 `photograph` 出写实摄影感。
 
+![v1.0（左）与 v1.1（右）同提示词、同种子对照](examples/compare-side-by-side.jpg)
+
+*同提示词、同种子（20261025）、同参数，唯一差别是挂载的 LoRA 版本：左 v1.0，右 v1.1。*
+
 ## 下载
 
 | 版本 | 发布 | 定位 | 下载 |
@@ -17,9 +21,11 @@
 
 每个 Release 内提供 **rank128 完整权重**（872 MB，设计与官方样图即以此生成），并附 SHA-256。rank64 / rank32 / rank16 轻量档请在 [Civitai 模型页](https://civitai.com/models/3001800) 对应版本下载。
 
-- 文件：`krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`（914,160,680 字节）
-- 文件：`krea2_auroraNostalgia(极光旧梦)-AURORAL-1.0.safetensors`（914,160,720 字节）
+- Release 文件：`krea2_auroraNostalgia-AURORAL-1.1.safetensors`（914,160,680 字节）
+- Release 文件：`krea2_auroraNostalgia-AURORAL-1.0.safetensors`（914,160,720 字节）
 - 完整哈希与校验方法见 [docs/checksums.md](docs/checksums.md)
+
+> GitHub 不允许 Release 附件名带中文和括号（会被替换成 `.`），所以 Release 里用 ASCII 文件名；文件内容与 Civitai 原文件**完全一致**（SHA-256 相同）。想用回原名 `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`，下载后重命名即可。
 
 ## 30 秒上手
 
