@@ -98,7 +98,8 @@ soft even frontal fill light on the face, both eyes clearly lit and visible, no 
 │  ├─ prompt-guide.md     提示词六段结构与示例
 │  ├─ versions.md         v1.0 / v1.1 / v1.2 详细差异
 │  ├─ faq.md              常见问题与排错
-│  └─ checksums.md        文件 SHA-256 与校验方法
+│  ├─ checksums.md        文件 SHA-256 与校验方法
+│  └─ usage.en.md         English usage guide
 ├─ examples/              示例图（v1.0 vs v1.1 同提示词对照）
 └─ tools/verify.py        下载后一键校验哈希
 ```
@@ -130,3 +131,5 @@ soft even frontal fill light on the face, both eyes clearly lit and visible, no 
 - **No trigger word.** Dual-style: `cel shading` leans anime, `photograph` leans realistic.
 - **v1.1 vs v1.0:** v1.1 fixes outfit drift (plain "white shirt + skirt" prompts drifting into Japanese school-uniform elements) and strengthens photographic lighting. v1.0 is kept for reproducing older images.
 - **License:** commercial output, remixing, merging and commissions allowed; resale or unauthorised redistribution of the model files is not.
+
+Full English usage guide: [docs/usage.en.md](docs/usage.en.md).
