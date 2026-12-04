@@ -1,0 +1,71 @@
+name: fetch-rank-assets
+
+# 从 Civitai 拉取 v1.0 / v1.1 的 rank64 / rank32 / rank16 分档文件，
+# 校验 SHA-256 后作为 Release 附件上传（在 GitHub 的服务器上跑，绕开本地网络带宽）。
+
+on:
+  workflow_dispatch:
+    inputs:
+      which:
+        description: "v1.0 / v1.1 / all"
+        required: true
+        default: "all"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download from Civitai
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+
+          dl() { # version fileId outname sha256
+            echo "== $3 ($4)"
+            curl -fL --retry 5 --retry-delay 5 --retry-all-errors \
+              -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" \
+              "https://civitai.com/api/download/models/$1?fileId=$2" -o "out/$3"
+            size=$(stat -c%s "out/$3")
+            actual=$(sha256sum "out/$3" | awk '{print tolower($1)}')
+            echo "   size=$size sha256=$actual"
+            if [ "$actual" != "$4" ]; then
+              echo "::error::SHA-256 mismatch for $3: got $actual expected $4"
+              exit 1
+            fi
+          }
+
+          if [ "${{ inputs.which }}" = "all" ] || [ "${{ inputs.which }}" = "v1.1" ]; then
+            dl 3428650 3331253 krea2_auroraNostalgia-AURORAL-1.1_rank64_svd.safetensors 19ce3c410ef870fd5ea7bc2d77d5a0d49ba5ea6ad53b332cb23b517d293dd064
+            dl 3428650 3331261 krea2_auroraNostalgia-AURORAL-1.1_rank32_svd.safetensors f4071edbcfcd5e8146299461110306f1d732a0fe69bbce0c61259a69f4880589
+            dl 3428650 3331262 krea2_auroraNostalgia-AURORAL-1.1_rank16_svd.safetensors b37b9749e50506e3be353483df59098a23b8b7df3d173b0e3437e3032f35c8a9
+          fi
+          if [ "${{ inputs.which }}" = "all" ] || [ "${{ inputs.which }}" = "v1.0" ]; then
+            dl 3405205 3331328 krea2_auroraNostalgia-AURORAL-1.0_rank64_svd.safetensors 460a19b62b95a0b955404840536a4765f211439cf8b6d3dca8177c1c1dd16e5c
+            dl 3405205 3331329 krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors 22f491bc09438076d1a083bd84a61070582c047b28da59a60eba5ac4c5595e3d
+            dl 3405205 3331330 krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors 7ead87fb1618b27747452b7c176cbdd8b8acbd1e2f3a4ebe3e3f572474c583ad67
+          fi
+          ls -l out
+
+      - name: Upload as release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for f in out/*.safetensors; do
+            tag=""
+            case "$f" in
+              *-1.1_*) tag="v1.1" ;;
+              *-1.0_*) tag="v1.0" ;;
+            esac
+            echo "upload ${f##*/} -> ${tag}"
+            gh release upload "$tag" "$f" --clobber
+          done
+          gh release view v1.1 --json assets --jq '.assets[].name'
+          gh release view v1.0 --json assets --jq '.assets[].name'
