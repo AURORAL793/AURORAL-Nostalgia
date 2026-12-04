@@ -6,6 +6,8 @@
 [![Krea 2](https://img.shields.io/badge/Base%20Model-Krea%202-7048e8)](https://civitai.com/models/3001800)
 [![Version](https://img.shields.io/badge/Latest%20free-v1.1-2f9e44)](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/tag/v1.1)
 
+[简体中文](README.md) ｜ **English → [README.en.md](README.en.md)**
+
 极光旧梦不改变你画面里的角色与构图，只改变**光怎么落在画面上**：暖调定向光、金色轮廓光、柔和泛光、更丰富的中间调过渡，最后收一层细腻胶片颗粒。二次元、半写实、写实人像都能用——写 `cel shading` 出动漫，写 `photograph` 出写实摄影感。
 
 ![v1.0（左）与 v1.1（右）同提示词、同种子对照](examples/compare-side-by-side.jpg)
@@ -105,16 +107,17 @@ soft even frontal fill light on the face, both eyes clearly lit and visible, no 
 ## 目录结构
 
 ```text
-├─ README.md              本文件
-├─ CHANGELOG.md           版本历史
+├─ README.md              中文说明（本文件）
+├─ README.en.md           English README
+├─ CHANGELOG.md           版本历史（中英双语）
 ├─ LICENSE.md             授权条款
-├─ docs/
+├─ docs/                  中文文档
 │  ├─ install.md          安装与 ComfyUI 工作流参数
 │  ├─ prompt-guide.md     提示词六段结构与示例
 │  ├─ versions.md         v1.0 / v1.1 / v1.2 详细差异
 │  ├─ faq.md              常见问题与排错
-│  ├─ checksums.md        文件 SHA-256 与校验方法
-│  └─ usage.en.md         English usage guide
+│  └─ checksums.md        文件 SHA-256 与校验方法
+├─ docs/en/               英文文档（与 docs/ 一一对应）
 ├─ examples/              示例图（v1.0 vs v1.1 同提示词对照）
 └─ tools/verify.py        下载后一键校验哈希
 ```
@@ -135,16 +138,4 @@ soft even frontal fill light on the face, both eyes clearly lit and visible, no 
 
 ---
 
-## English
-
-**AURORAL Nostalgia** is a Krea 2 LoRA that lays a cinematic light pass and a vintage film grade over your image — warm directional light, golden rim light, soft bloom, richer mid-tones and a fine analogue grain — while leaving subject and composition untouched.
-
-- **Downloads:** [v1.1 (recommended)](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/tag/v1.1) · [v1.0](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/tag/v1.0) — full rank128 weights (872 MB) with SHA-256.
-- **Setup:** base `krea2_turbo_nvfp4`, text encoder `qwen3vl_4b_fp8_scaled` (`type=krea2`), VAE `qwen_image_vae`, `LoraLoaderModelOnly`, strength 1.0 (or 1.3–1.5 for stronger glow).
-- **Sampling:** euler / simple, 10 steps, CFG 1.0, 1024 px short side. Keep CFG at 1.0 — Turbo checkpoints overexpose above it.
-- **Prompting:** write long-form content prompts (subject → framing → light → background → colour → style). A declared style wins over the LoRA; stacking style tags dilutes it.
-- **No trigger word.** Dual-style: `cel shading` leans anime, `photograph` leans realistic.
-- **v1.1 vs v1.0:** v1.1 fixes outfit drift (plain "white shirt + skirt" prompts drifting into Japanese school-uniform elements) and strengthens photographic lighting. v1.0 is kept for reproducing older images.
-- **License:** commercial output, remixing, merging and commissions allowed; resale or unauthorised redistribution of the model files is not.
-
-Full English usage guide: [docs/usage.en.md](docs/usage.en.md).
+**English:** [README.en.md](README.en.md) — full English version of this page. English docs live in [docs/en/](docs/en/).

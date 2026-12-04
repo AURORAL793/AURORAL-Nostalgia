@@ -1,5 +1,7 @@
 # 更新日志 · CHANGELOG
 
+[English](#english) ｜ 简体中文
+
 AURORAL Nostalgia · 极光旧梦（Krea 2 LoRA）
 
 ## v1.1 — 2026-10-25
@@ -28,3 +30,36 @@ v1.1 的「锁定半写实」变体，Civitai 付费版本（1000 Buzz）。
 - 权重建议 1.0（0.8 更收敛，1.2 更浓）。
 - 与 v1.1 的提示词骨架可照抄，但风格段建议把 `anime / flat colors` 换成 `painterly / semi-realistic / cinematic`。
 - 下载：<https://civitai.com/models/3001800>
+
+---
+
+## English
+
+AURORAL Nostalgia (极光旧梦) — Krea 2 LoRA.
+
+### v1.1 — 2026-10-25
+
+Targeted optimisation; the dual-style range is unchanged. **Recommended for everyday use.**
+
+- **Outfit drift fixed**: v1.0 could drift plain "white shirt + skirt" prompts into Japanese school-uniform elements (sailor collar, pleated skirt, thigh-high socks). Same prompts, same seeds, three pairs: v1.0 showed them 3/3, v1.1 0/3.
+- **Stronger photographic light**: clearer window light, god rays, practical lamps and rim light with more film-like depth than v1.0 (samples at 8–10 steps, CFG 1.0, 1024 px short side, strength 1.5).
+- **Vintage colour, light layering and outfit detail retuned.**
+- Same mood and usage: no trigger word, strength 1.0 (designed) or 1.3–1.5 (stronger glow).
+- Adds rank64 / rank32 / rank16 tiers (SVD low-rank truncation).
+
+### v1.0 — 2026-10-14
+
+First public release.
+
+- Cinematic light pass + vintage film grade for anime / semi-realistic images, dual-style (cel shading ↔ photograph).
+- Ships the full rank128 weights plus rank64 / rank32 / rank16 tiers.
+- Known issue: outfit drift on certain clothing prompts (fixed in v1.1).
+
+### v1.2 — 2026-12-01 (not distributed here)
+
+v1.1's "locked semi-realistic" variant; paid on Civitai (1000 Buzz).
+
+- Locks the semi-realistic landing point: whether you push the prompt toward anime or photography, the image is pulled back to the middle (painterly + cinematic light + softened detail).
+- Suggested strength 1.0 (0.8 more restrained, 1.2 stronger).
+- The v1.1 prompt skeleton carries over; swap the style section's `anime / flat colors` for `painterly / semi-realistic / cinematic`.
+- Download: <https://civitai.com/models/3001800>

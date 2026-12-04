@@ -1,5 +1,7 @@
 # 文件校验 · SHA-256
 
+[English](en/checksums.md) ｜ 简体中文
+
 Release 里 8 个文件全部可从本表逐字节对照；哈希与 Civitai 官方文件一致（GitHub 上传后服务端复算的 digest 也一致）。
 
 ## v1.1（推荐）

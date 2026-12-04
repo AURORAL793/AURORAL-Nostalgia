@@ -1,5 +1,7 @@
 # 安装与使用 · ComfyUI
 
+[English](en/install.md) ｜ 简体中文
+
 本文以 ComfyUI 为例。极光旧梦是 **Krea 2 底模**的 LoRA，不能用于 SDXL / SD1.5 / Flux 等其他底模。
 
 ## 1. 准备底模与依赖
