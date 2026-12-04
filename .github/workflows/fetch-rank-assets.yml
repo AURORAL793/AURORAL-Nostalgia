@@ -48,7 +48,7 @@ jobs:
           if [ "${{ inputs.which }}" = "all" ] || [ "${{ inputs.which }}" = "v1.0" ]; then
             dl 3405205 3331328 krea2_auroraNostalgia-AURORAL-1.0_rank64_svd.safetensors 460a19b62b95a0b955404840536a4765f211439cf8b6d3dca8177c1c1dd16e5c
             dl 3405205 3331329 krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors 22f491bc09438076d1a083bd84a61070582c047b28da59a60eba5ac4c5595e3d
-            dl 3405205 3331330 krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors 7ead87fb1618b27747452b7c176cbdd8bacbd1e2f3a4ebe3e3f572474c583ad67
+            dl 3405205 3331330 krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors 7ead87fb1618b27747452b7c176cbdd8bacbd1e2f3a4eb3e3f572474c583ad67
           fi
           ls -l out
 
