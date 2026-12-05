@@ -64,7 +64,7 @@ Key points:
 
 ## 5. VRAM and tiers
 
-All four tiers can be downloaded directly from this repository's Release (see the [README download table](../../README.en.md#download)).
+All four tiers can be downloaded directly from this repository's Release (see the [README download table](../../README.en.md#download)). If GitHub is slow from mainland China, use the hf-mirror mirror: `https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/<filename>`.
 
 | Tier | Size | Suitable for |
 | --- | --- | --- |

@@ -64,7 +64,7 @@ VAELoader(qwen_image_vae)
 
 ## 5. 显存与档位
 
-四个档位都在本仓库 Release 里可直接下载（见 [README 下载表](../README.md#下载)）。
+四个档位都在本仓库 Release 里可直接下载（见 [README 下载表](../README.md#下载)）。国内访问 GitHub 慢的话，可用 hf-mirror 镜像：`https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/<文件名>`。
 
 | 档位 | 体积 | 适合 |
 | --- | --- | --- |

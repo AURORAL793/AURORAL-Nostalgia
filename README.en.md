@@ -36,6 +36,14 @@ Each version ships **4 rank tiers** (identical usage, different LoRA rank — **
 
 > GitHub replaces non-ASCII characters and parentheses in release asset names with `.`, so the releases use ASCII filenames. The bytes are **identical** to the Civitai originals (SHA-256 verified one by one). Rename after download if you prefer the original `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`.
 
+**China mirror · Hugging Face / hf-mirror**: all 8 files are mirrored to <https://huggingface.co/wangyunf/AURORAL-Nostalgia>. In mainland China, swap the domain for `hf-mirror.com`, e.g.:
+
+```text
+https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/krea2_auroraNostalgia-AURORAL-1.1.safetensors
+```
+
+(replace the filename with the tier you need; the 8 filenames are the same as in the table above.)
+
 ## Quick start
 
 1. Drop the `.safetensors` into `ComfyUI/models/loras/` (subfolders are fine), then refresh the list.
