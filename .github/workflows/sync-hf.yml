@@ -108,7 +108,7 @@ jobs:
                                 operations=[CommitOperationDelete(path_in_repo=n) for n in stale],
                                 commit_message="remove ASCII-named duplicates (keep Chinese filenames)")
           # 已有同大小文件就跳过，避免每次同步重复上传 3.3GB
-          info = api.model_info(repo, repo_type="model", files_metadata=True)
+          info = api.repo_info(repo_id=repo, repo_type="model", files_metadata=True)
           sizes = {}
           for s in info.siblings or []:
               sz = getattr(s, "size", None) or ((getattr(s, "lfs", None) or {}).get("size") if isinstance(getattr(s, "lfs", None), dict) else None)
