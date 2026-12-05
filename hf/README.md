@@ -1,0 +1,57 @@
+---
+license: other
+license_name: auroral-nostalgia
+license_link: https://github.com/AURORAL793/AURORAL-Nostalgia/blob/main/LICENSE.md
+language:
+  - en
+tags:
+  - lora
+  - krea2
+  - text-to-image
+  - cinematic
+  - film-grain
+  - light
+  - style
+pretty_name: AURORAL Nostalgia · 极光旧梦
+base_model: krea2
+---
+
+# AURORAL Nostalgia · 极光旧梦
+
+[English](#english) ｜ [简体中文](#中文)
+
+A Krea 2 LoRA that layers **cinematic light + a vintage film grade** over your image. It does not change the subject or the composition — it changes how the light falls: warm directional light, golden rim light, soft bloom, richer mid-tones and a fine analogue grain. Dual-style: `cel shading` leans anime, `photograph` leans realistic.
+
+- **GitHub（文档 / 代码 / 校验）**: <https://github.com/AURORAL793/AURORAL-Nostalgia>
+- **Civitai 模型页**: <https://civitai.com/models/3001800>
+- **国内加速**：把 `huggingface.co` 换成 `hf-mirror.com` 即可，例如
+  `https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/<文件名>`
+
+## 文件 / Files
+
+每个版本 4 个档位，**只加载一个**；rank128 是完整权重（官方样图用它生成）。
+
+| 版本 | 档位 | 文件 | 大小 | SHA-256 |
+| --- | --- | --- | --- | --- |
+| v1.1 | rank128 | `krea2_auroraNostalgia-AURORAL-1.1.safetensors` | 872 MB | `3E25BACBDF7754DCDEF750B16A79C76C1C095E7593C1DECAC9B0C8B8B5353238` |
+| v1.1 | rank64 | `krea2_auroraNostalgia-AURORAL-1.1_rank64_svd.safetensors` | 436 MB | `19CE3C410EF870FD5EA7BC2D77D5A0D49BA5EA6AD53B332CB23B517D293DD064` |
+| v1.1 | rank32 | `krea2_auroraNostalgia-AURORAL-1.1_rank32_svd.safetensors` | 218 MB | `F4071EDBCFCD5E8146299461110306F1D732A0FE69BBCE0C61259A69F4880589` |
+| v1.1 | rank16 | `krea2_auroraNostalgia-AURORAL-1.1_rank16_svd.safetensors` | 109 MB | `B37B9749E50506E3BE353483DF59098A23B8B7DF3D173B0E3437E3032F35C8A9` |
+| v1.0 | rank128 | `krea2_auroraNostalgia-AURORAL-1.0.safetensors` | 872 MB | `8E0A3C3145FBFC0E012E495F8A37D61A938151F35BE6D899C658092C106FBC7C` |
+| v1.0 | rank64 | `krea2_auroraNostalgia-AURORAL-1.0_rank64_svd.safetensors` | 436 MB | `460A19B62B95A0B955404840536A4765F211439CF8B6D3DCA8177C1C1DD16E5C` |
+| v1.0 | rank32 | `krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors` | 218 MB | `22F491BC09438076D1A083BD84A61070582C047B28DA59A60EBA5AC4C5595E3D` |
+| v1.0 | rank16 | `krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors` | 109 MB | `7EAD87FB1618B27747452B7C176CBDD8BACBD1E2F3A4EB3E3F572474C583AD67` |
+
+## 用法 / Usage
+
+- 底模 Krea 2 Turbo `krea2_turbo_nvfp4`；文本编码器 `qwen3vl_4b_fp8_scaled`（`type=krea2`）；VAE `qwen_image_vae`
+- `LoraLoaderModelOnly`，`strength_model = 1.0`（光效更浓 1.3–1.5，官方样图 1.5）
+- euler / simple，10 步，**CFG 1.0**，短边 1024；负向提示词留空
+- 提示词六段：主体 → 镜头 → 光线 → 背景 → 色调 → 风格；结尾加面部补光句
+
+完整文档（中英双语）：<https://github.com/AURORAL793/AURORAL-Nostalgia>
+
+## 授权 / License
+
+允许商用出图、二创、融合改模、接单；禁止转售或未经授权再分发模型文件。官方渠道仅 Civitai、GitHub、本 Hugging Face 仓库。
+Commercial output, remixing, merging and commissions allowed; resale or unauthorised redistribution of the model files is not.

@@ -1,0 +1,89 @@
+name: sync-hf
+
+# 把 GitHub Release 里的 8 个极光旧梦模型文件同步到 Hugging Face 仓库，
+# 国内用户可走 hf-mirror.com 加速下载。
+# 触发：Actions 页面手动 Run workflow，或推送 v* tag。
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  HF_REPO: wangyunf/AURORAL-Nostalgia
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install huggingface_hub
+        run: python3 -m pip install --upgrade --quiet huggingface_hub
+
+      - name: Download release assets from GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          dl() { # folder tag file sha
+            curl -fL --retry 5 --retry-delay 5 --retry-all-errors \
+              "https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/$2/$3" -o "out/$3"
+            actual=$(sha256sum "out/$3" | awk '{print tolower($1)}')
+            echo "$3 size=$(stat -c%s "out/$3") sha=$actual"
+            [ "$actual" = "$4" ] || { echo "::error::sha mismatch $3"; exit 1; }
+          }
+          dl v1.1 v1.1 krea2_auroraNostalgia-AURORAL-1.1.safetensors 3e25bacbdf7754dcdef750b16a79c76c1c095e7593c1decac9b0c8b8b5353238
+          dl v1.1 v1.1 krea2_auroraNostalgia-AURORAL-1.1_rank64_svd.safetensors 19ce3c410ef870fd5ea7bc2d77d5a0d49ba5ea6ad53b332cb23b517d293dd064
+          dl v1.1 v1.1 krea2_auroraNostalgia-AURORAL-1.1_rank32_svd.safetensors f4071edbcfcd5e8146299461110306f1d732a0fe69bbce0c61259a69f4880589
+          dl v1.1 v1.1 krea2_auroraNostalgia-AURORAL-1.1_rank16_svd.safetensors b37b9749e50506e3be353483df59098a23b8b7df3d173b0e3437e3032f35c8a9
+          dl v1.0 v1.0 krea2_auroraNostalgia-AURORAL-1.0.safetensors 8e0a3c3145fbfc0e012e495f8a37d61a938151f35be6d899c658092c106fbc7c
+          dl v1.0 v1.0 krea2_auroraNostalgia-AURORAL-1.0_rank64_svd.safetensors 460a19b62b95a0b955404840536a4765f211439cf8b6d3dca8177c1c1dd16e5c
+          dl v1.0 v1.0 krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors 22f491bc09438076d1a083bd84a61070582c047b28da59a60eba5ac4c5595e3d
+          dl v1.0 v1.0 krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors 7ead87fb1618b27747452b7c176cbdd8bacbd1e2f3a4eb3e3f572474c583ad67
+          ls -l out
+
+      - name: Upload to Hugging Face
+        shell: bash
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          token = os.environ["HF_TOKEN"]
+          repo = os.environ["HF_REPO"]
+          api = HfApi(token=token)
+          api.create_repo(repo_id=repo, repo_type="model", exist_ok=True)
+          # 模型卡
+          api.upload_file(path_or_fileobj="hf/README.md", path_in_repo="README.md",
+                          repo_id=repo, repo_type="model",
+                          commit_message="docs: model card")
+          for name in sorted(os.listdir("out")):
+              if not name.endswith(".safetensors"):
+                  continue
+              path = os.path.join("out", name)
+              print("upload", name, os.path.getsize(path))
+              api.upload_file(path_or_fileobj=path, path_in_repo=name,
+                              repo_id=repo, repo_type="model",
+                              commit_message=f"add {name}")
+          print("done")
+          PY
+
+      - name: Show repo files
+        shell: bash
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          files = api.list_repo_files(os.environ["HF_REPO"], repo_type="model")
+          print("\n".join(files))
+          PY
