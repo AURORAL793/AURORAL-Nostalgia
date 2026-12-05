@@ -4,6 +4,8 @@ license_name: auroral-nostalgia
 license_link: https://github.com/AURORAL793/AURORAL-Nostalgia/blob/main/LICENSE.md
 language:
   - en
+library_name: diffusers
+pipeline_tag: text-to-image
 tags:
   - lora
   - krea2
@@ -17,6 +19,10 @@ base_model: krea2
 ---
 
 # AURORAL Nostalgia · 极光旧梦
+
+> **说明**：本仓库是 ComfyUI / Krea 2 的 LoRA 权重（`library_name: diffusers` 仅用于让 Hugging Face 统计 `.safetensors` 的下载量，**不是 diffusers pipeline**，不能直接用 `DiffusionPipeline` 加载）。
+>
+> **Note:** these are ComfyUI / Krea 2 LoRA weights. The `library_name: diffusers` tag exists only so Hugging Face counts downloads of the `.safetensors` files — this is **not** a diffusers pipeline and cannot be loaded with `DiffusionPipeline`.
 
 [English](#english) ｜ [简体中文](#中文)
 

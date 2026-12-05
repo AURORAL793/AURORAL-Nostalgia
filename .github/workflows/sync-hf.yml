@@ -86,6 +86,10 @@ jobs:
           api.upload_file(path_or_fileobj="hf/README.md", path_in_repo="README.md",
                           repo_id=repo, repo_type="model",
                           commit_message="docs: model card")
+          # config.json：让 HF 识别仓库元数据并开始统计下载
+          api.upload_file(path_or_fileobj="hf/config.json", path_in_repo="config.json",
+                          repo_id=repo, repo_type="model",
+                          commit_message="meta: config.json")
           # 清理旧版 ASCII 文件名（HF 上只保留中文原名）
           existing = set(api.list_repo_files(repo, repo_type="model"))
           ascii_names = [
@@ -103,10 +107,20 @@ jobs:
               api.create_commit(repo_id=repo, repo_type="model",
                                 operations=[CommitOperationDelete(path_in_repo=n) for n in stale],
                                 commit_message="remove ASCII-named duplicates (keep Chinese filenames)")
+          # 已有同大小文件就跳过，避免每次同步重复上传 3.3GB
+          info = api.model_info(repo, repo_type="model", files_metadata=True)
+          sizes = {}
+          for s in info.siblings or []:
+              sz = getattr(s, "size", None) or ((getattr(s, "lfs", None) or {}).get("size") if isinstance(getattr(s, "lfs", None), dict) else None)
+              if sz:
+                  sizes[s.rfilename] = sz
           for name in sorted(os.listdir("out")):
               if not name.endswith(".safetensors"):
                   continue
               path = os.path.join("out", name)
+              if sizes.get(name) == os.path.getsize(path):
+                  print("skip (exists)", name, sizes.get(name))
+                  continue
               print("upload", name, os.path.getsize(path))
               api.upload_file(path_or_fileobj=path, path_in_repo=name,
                               repo_id=repo, repo_type="model",
