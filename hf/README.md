@@ -33,14 +33,16 @@ A Krea 2 LoRA that layers **cinematic light + a vintage film grade** over your i
 
 | 版本 | 档位 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- | --- | --- |
-| v1.1 | rank128 | `krea2_auroraNostalgia-AURORAL-1.1.safetensors` | 872 MB | `3E25BACBDF7754DCDEF750B16A79C76C1C095E7593C1DECAC9B0C8B8B5353238` |
-| v1.1 | rank64 | `krea2_auroraNostalgia-AURORAL-1.1_rank64_svd.safetensors` | 436 MB | `19CE3C410EF870FD5EA7BC2D77D5A0D49BA5EA6AD53B332CB23B517D293DD064` |
-| v1.1 | rank32 | `krea2_auroraNostalgia-AURORAL-1.1_rank32_svd.safetensors` | 218 MB | `F4071EDBCFCD5E8146299461110306F1D732A0FE69BBCE0C61259A69F4880589` |
-| v1.1 | rank16 | `krea2_auroraNostalgia-AURORAL-1.1_rank16_svd.safetensors` | 109 MB | `B37B9749E50506E3BE353483DF59098A23B8B7DF3D173B0E3437E3032F35C8A9` |
-| v1.0 | rank128 | `krea2_auroraNostalgia-AURORAL-1.0.safetensors` | 872 MB | `8E0A3C3145FBFC0E012E495F8A37D61A938151F35BE6D899C658092C106FBC7C` |
-| v1.0 | rank64 | `krea2_auroraNostalgia-AURORAL-1.0_rank64_svd.safetensors` | 436 MB | `460A19B62B95A0B955404840536A4765F211439CF8B6D3DCA8177C1C1DD16E5C` |
-| v1.0 | rank32 | `krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors` | 218 MB | `22F491BC09438076D1A083BD84A61070582C047B28DA59A60EBA5AC4C5595E3D` |
-| v1.0 | rank16 | `krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors` | 109 MB | `7EAD87FB1618B27747452B7C176CBDD8BACBD1E2F3A4EB3E3F572474C583AD67` |
+| v1.1 | rank128 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors` | 872 MB | `3E25BACBDF7754DCDEF750B16A79C76C1C095E7593C1DECAC9B0C8B8B5353238` |
+| v1.1 | rank64 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1_rank64_svd.safetensors` | 436 MB | `19CE3C410EF870FD5EA7BC2D77D5A0D49BA5EA6AD53B332CB23B517D293DD064` |
+| v1.1 | rank32 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1_rank32_svd.safetensors` | 218 MB | `F4071EDBCFCD5E8146299461110306F1D732A0FE69BBCE0C61259A69F4880589` |
+| v1.1 | rank16 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1_rank16_svd.safetensors` | 109 MB | `B37B9749E50506E3BE353483DF59098A23B8B7DF3D173B0E3437E3032F35C8A9` |
+| v1.0 | rank128 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.0.safetensors` | 872 MB | `8E0A3C3145FBFC0E012E495F8A37D61A938151F35BE6D899C658092C106FBC7C` |
+| v1.0 | rank64 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.0_rank64_svd.safetensors` | 436 MB | `460A19B62B95A0B955404840536A4765F211439CF8B6D3DCA8177C1C1DD16E5C` |
+| v1.0 | rank32 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.0_rank32_svd.safetensors` | 218 MB | `22F491BC09438076D1A083BD84A61070582C047B28DA59A60EBA5AC4C5595E3D` |
+| v1.0 | rank16 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.0_rank16_svd.safetensors` | 109 MB | `7EAD87FB1618B27747452B7C176CBDD8BACBD1E2F3A4EB3E3F572474C583AD67` |
+
+> 本仓库文件名与 Civitai 原名一致（带「极光旧梦」中文）。GitHub Release 上的同名文件因平台限制会显示为 ASCII 名（去掉中文和括号），内容相同、SHA-256 一致。
 
 ## 用法 / Usage
 

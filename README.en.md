@@ -36,13 +36,13 @@ Each version ships **4 rank tiers** (identical usage, different LoRA rank — **
 
 > GitHub replaces non-ASCII characters and parentheses in release asset names with `.`, so the releases use ASCII filenames. The bytes are **identical** to the Civitai originals (SHA-256 verified one by one). Rename after download if you prefer the original `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`.
 
-**China mirror · Hugging Face / hf-mirror**: all 8 files are mirrored to <https://huggingface.co/wangyunf/AURORAL-Nostalgia>. In mainland China, swap the domain for `hf-mirror.com`, e.g.:
+**China mirror · Hugging Face / hf-mirror**: all 8 files are mirrored to <https://huggingface.co/wangyunf/AURORAL-Nostalgia>. The mirror keeps the **original Civitai filenames** (with the Chinese name 「极光旧梦」). In mainland China, swap the domain for `hf-mirror.com`, e.g.:
 
 ```text
-https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/krea2_auroraNostalgia-AURORAL-1.1.safetensors
+https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/krea2_auroraNostalgia%28%E6%9E%81%E5%85%89%E6%97%A7%E6%A2%A6%29-AURORAL-1.1.safetensors
 ```
 
-(replace the filename with the tier you need; the 8 filenames are the same as in the table above.)
+(Browsers/downloaders encode the Chinese characters automatically; you can also copy a filename from the HF page and append it to `resolve/main/`. GitHub Release files keep the ASCII names — the bytes are identical.)
 
 ## Quick start
 

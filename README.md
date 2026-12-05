@@ -38,13 +38,13 @@
 
 > GitHub 不允许 Release 附件名带中文和括号（会被替换成 `.`），所以 Release 用 ASCII 文件名；内容与 Civitai 原文件**完全一致**（SHA-256 已逐个核对）。想用回原名 `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`，下载后重命名即可。
 
-**国内镜像 · Hugging Face / hf-mirror**：8 个文件已同步到 <https://huggingface.co/wangyunf/AURORAL-Nostalgia>，国内把域名换成 `hf-mirror.com` 即可加速，例如：
+**国内镜像 · Hugging Face / hf-mirror**：8 个文件已同步到 <https://huggingface.co/wangyunf/AURORAL-Nostalgia>。镜像上保留**中文原名**（带「极光旧梦」），国内把域名换成 `hf-mirror.com` 即可加速，例如：
 
 ```text
-https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/krea2_auroraNostalgia-AURORAL-1.1.safetensors
+https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/krea2_auroraNostalgia%28%E6%9E%81%E5%85%89%E6%97%A7%E6%A2%A6%29-AURORAL-1.1.safetensors
 ```
 
-（文件名换成你要的档位即可，8 个文件名与上表一致。）
+（浏览器/下载器会自动编码中文，直接复制 HF 页面上的文件名拼到 `resolve/main/` 后面也能用；GitHub Release 那边仍是 ASCII 文件名，内容完全相同。）
 
 ## 30 秒上手
 
