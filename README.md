@@ -46,6 +46,16 @@ https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/krea2_auroraNostal
 
 （浏览器/下载器会自动编码中文，直接复制 HF 页面上的文件名拼到 `resolve/main/` 后面也能用；GitHub Release 那边仍是 ASCII 文件名，内容完全相同。）
 
+## 购买 v1.2（付费版）
+
+v1.0 / v1.1 免费；v1.2 是付费版，三个平台的购买口径一致：
+
+- **Civitai 站内**：<https://civitai.com/models/3001800>（1000 Buzz）
+- **淘宝（国内直购）**：<https://item.taobao.com/item.htm?ft=t&id=1107022692561>
+- **作者直购**：C 站私信 [@qingjiubenqing](https://civitai.com/user/qingjiubenqing)，或 QQ / 邮箱 1907927628@qq.com（微信 / 支付宝，具体私聊）
+
+淘宝价格以商品页为准；三个渠道拿到的是同一套 v1.2 文件（SHA-256 一致）。
+
 ## 30 秒上手
 
 1. 把 `.safetensors` 放进 `ComfyUI/models/loras/`（可建子目录，如 `Krea 2专属模型/`），刷新列表。
