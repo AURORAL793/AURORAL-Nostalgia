@@ -59,6 +59,16 @@ A Krea 2 LoRA that layers **cinematic light + a vintage film grade** over your i
 
 完整文档（中英双语）：<https://github.com/AURORAL793/AURORAL-Nostalgia>
 
+## 购买 v1.2（付费版）/ Buy v1.2 (paid)
+
+v1.0 / v1.1 免费；v1.2 是付费版，三个平台的购买口径一致 / v1.0 & v1.1 are free, v1.2 is paid — the same channels are listed on every platform:
+
+- **Civitai**：<https://civitai.com/models/3001800>（1000 Buzz）
+- **淘宝（国内直购 / Taobao, China）**：<https://item.taobao.com/item.htm?ft=t&id=1107022692561>
+- **作者直购 / Direct from the author**：C 站私信 [@qingjiubenqing](https://civitai.com/user/qingjiubenqing)，或 QQ / 邮箱 1907927628@qq.com（微信 / 支付宝，私聊确认）
+
+淘宝价格以商品页为准；三个渠道拿到的是同一套 v1.2 文件（SHA-256 一致）。/ Taobao price follows the listing page; all channels deliver identical v1.2 files.
+
 ## 授权 / License
 
 允许商用出图、二创、融合改模、接单；禁止转售或未经授权再分发模型文件。官方渠道仅 Civitai、GitHub、本 Hugging Face 仓库。
