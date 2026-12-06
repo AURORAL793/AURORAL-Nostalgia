@@ -44,6 +44,16 @@ https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/krea2_auroraNostal
 
 (Browsers/downloaders encode the Chinese characters automatically; you can also copy a filename from the HF page and append it to `resolve/main/`. GitHub Release files keep the ASCII names — the bytes are identical.)
 
+## Buy v1.2 (paid)
+
+v1.0 / v1.1 are free. v1.2 is the paid version — the same three channels are listed on every platform:
+
+- **Civitai**: <https://civitai.com/models/3001800> (1000 Buzz)
+- **Taobao (China)**: <https://item.taobao.com/item.htm?ft=t&id=1107022692561>
+- **Direct from the author**: message [@qingjiubenqing](https://civitai.com/user/qingjiubenqing) on Civitai, or QQ / email 1907927628@qq.com
+
+The Taobao price follows the listing page; all channels deliver the same v1.2 files (identical SHA-256).
+
 ## Quick start
 
 1. Drop the `.safetensors` into `ComfyUI/models/loras/` (subfolders are fine), then refresh the list.
