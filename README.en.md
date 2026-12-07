@@ -49,8 +49,8 @@ https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/krea2_auroraNostal
 v1.0 / v1.1 are free. v1.2 is the paid version — the same three channels are listed on every platform:
 
 - **Civitai**: <https://civitai.com/models/3001800> (1000 Buzz)
-- **Taobao (China)**: <https://item.taobao.com/item.htm?ft=t&id=1107022692561>
-- **Store (self-service, Alipay / WeChat Pay supported)**: <https://auroral.wsells.com/>
+- **Store (recommended)**: <https://auroral.wsells.com/> (Alipay / WeChat Pay, faster payout)
+- **Taobao (alternative)**: <https://item.taobao.com/item.htm?ft=t&id=1107022692561>
 - **Direct from the author**: message [@qingjiubenqing](https://civitai.com/user/qingjiubenqing) on Civitai, or QQ / email 1907927628@qq.com
 
 Prices follow each listing; all channels deliver the same v1.2 files (identical SHA-256).
