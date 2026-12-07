@@ -55,6 +55,10 @@ v1.0 / v1.1 are free. v1.2 is the paid version — the same three channels are l
 
 Prices follow each listing; all channels deliver the same v1.2 files (identical SHA-256).
 
+## Video tutorial
+
+- Bilibili (Chinese, beginner-friendly ComfyUI walkthrough): [极光旧梦 1.1 使用教程](https://www.bilibili.com/video/BV15zk9zeEpU/) — by 小飞在摸鱼；it shows the whole path from installing the LoRA to your first image.
+
 ## Quick start
 
 1. Drop the `.safetensors` into `ComfyUI/models/loras/` (subfolders are fine), then refresh the list.
