@@ -50,9 +50,10 @@ v1.0 / v1.1 are free. v1.2 is the paid version — the same three channels are l
 
 - **Civitai**: <https://civitai.com/models/3001800> (1000 Buzz)
 - **Taobao (China)**: <https://item.taobao.com/item.htm?ft=t&id=1107022692561>
+- **Store (self-service)**: <https://auroral.wsells.com/>
 - **Direct from the author**: message [@qingjiubenqing](https://civitai.com/user/qingjiubenqing) on Civitai, or QQ / email 1907927628@qq.com
 
-The Taobao price follows the listing page; all channels deliver the same v1.2 files (identical SHA-256).
+Prices follow each listing; all channels deliver the same v1.2 files (identical SHA-256).
 
 ## Quick start
 
