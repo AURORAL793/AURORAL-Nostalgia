@@ -50,6 +50,10 @@ A Krea 2 LoRA that layers **cinematic light + a vintage film grade** over your i
 
 > 本仓库文件名与 Civitai 原名一致（带「极光旧梦」中文）。GitHub Release 上的同名文件因平台限制会显示为 ASCII 名（去掉中文和括号），内容相同、SHA-256 一致。
 
+## 视频教程 / Video tutorial
+
+- B 站（中文，ComfyUI 保姆级）/ Bilibili (Chinese, beginner-friendly): [极光旧梦 1.1 使用教程](https://www.bilibili.com/video/BV15zk9zeEpU/)（UP 主 小飞在摸鱼）
+
 ## 用法 / Usage
 
 - 底模 Krea 2 Turbo `krea2_turbo_nvfp4`；文本编码器 `qwen3vl_4b_fp8_scaled`（`type=krea2`）；VAE `qwen_image_vae`
