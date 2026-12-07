@@ -52,9 +52,10 @@ v1.0 / v1.1 免费；v1.2 是付费版，三个平台的购买口径一致：
 
 - **Civitai 站内**：<https://civitai.com/models/3001800>（1000 Buzz）
 - **淘宝（国内直购）**：<https://item.taobao.com/item.htm?ft=t&id=1107022692561>
+- **独立站（自助购买）**：<https://auroral.wsells.com/>
 - **作者直购**：C 站私信 [@qingjiubenqing](https://civitai.com/user/qingjiubenqing)，或 QQ / 邮箱 1907927628@qq.com（微信 / 支付宝，具体私聊）
 
-淘宝价格以商品页为准；三个渠道拿到的是同一套 v1.2 文件（SHA-256 一致）。
+价格以各商品页为准；各渠道拿到的是同一套 v1.2 文件（SHA-256 一致）。
 
 ## 30 秒上手
 
