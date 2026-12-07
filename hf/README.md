@@ -64,7 +64,7 @@ A Krea 2 LoRA that layers **cinematic light + a vintage film grade** over your i
 v1.0 / v1.1 免费；v1.2 是付费版，三个平台的购买口径一致 / v1.0 & v1.1 are free, v1.2 is paid — the same channels are listed on every platform:
 
 - **Civitai**：<https://civitai.com/models/3001800>（1000 Buzz）
-- **独立站（货摊）· 推荐 / Store (recommended)**：<https://auroral.wsells.com/>（支持支付宝 / 微信支付，下单到账更快 / Alipay & WeChat Pay, faster payout）
+- **独立站（货摊）· 推荐 / Store (recommended)**：<https://auroral.wsells.com/>（支持支付宝 / 微信支付，文件获取更方便 / Alipay & WeChat Pay, easier file delivery）
 - **淘宝（备选）/ Taobao (alternative)**：<https://item.taobao.com/item.htm?ft=t&id=1107022692561>
 - **作者直购 / Direct from the author**：C 站私信 [@qingjiubenqing](https://civitai.com/user/qingjiubenqing)，或 QQ / 邮箱 1907927628@qq.com（微信 / 支付宝，私聊确认）
 
