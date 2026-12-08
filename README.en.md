@@ -50,7 +50,7 @@ v1.0 / v1.1 are free. v1.2 is the paid version — the same three channels are l
 
 - **Civitai**: <https://civitai.com/models/3001800> (1000 Buzz)
 - **Store (recommended)**: <https://auroral.wsells.com/> (Alipay / WeChat Pay, easier file delivery)
-- **Taobao (alternative)**: <https://item.taobao.com/item.htm?ft=t&id=1107022692561>
+- **Xiaohongshu / RED (search "云霄天宫")**: <https://xhslink.com/o/4DNdcv0H70L>
 - **Direct from the author**: message [@qingjiubenqing](https://civitai.com/user/qingjiubenqing) on Civitai, or QQ / email 1907927628@qq.com
 
 Prices follow each listing; all channels deliver the same v1.2 files (identical SHA-256).
