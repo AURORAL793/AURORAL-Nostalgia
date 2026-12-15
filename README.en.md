@@ -44,6 +44,13 @@ https://hf-mirror.com/wangyunf/AURORAL-Nostalgia/resolve/main/krea2_auroraNostal
 
 (Browsers/downloaders encode the Chinese characters automatically; you can also copy a filename from the HF page and append it to `resolve/main/`. GitHub Release files keep the ASCII names — the bytes are identical.)
 
+## v1.3 early access (2026-12-16 → 2026-12-22)
+
+v1.3 is live: outfit / split-face lighting fixes and cleaner, more orderly image quality (the lighting issues come from the base model; v1.3 mitigates them). **2500 Buzz** on Civitai during early access; **free from 2026-12-23**.
+
+- v1.3 docs repo (**docs only during early access; weights uploaded from 2026-12-23**): [GitHub AURORAL-Nostalgia-v1.3](https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3) ｜ [Hugging Face](https://huggingface.co/wangyunf/AURORAL-Nostalgia-v1.3)
+- Civitai early-access page: <https://civitai.com/models/3001800?modelVersionId=3518667>
+
 ## Buy v1.2 (paid)
 
 v1.0 / v1.1 are free. v1.2 is the paid version — the same three channels are listed on every platform:
