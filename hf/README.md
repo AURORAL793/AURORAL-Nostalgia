@@ -49,6 +49,8 @@ A Krea 2 LoRA that layers **cinematic light + a vintage film grade** over your i
 | v1.0 | rank16 | `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.0_rank16_svd.safetensors` | 109 MB | `7EAD87FB1618B27747452B7C176CBDD8BACBD1E2F3A4EB3E3F572474C583AD67` |
 
 > 本仓库文件名与 Civitai 原名一致（带「极光旧梦」中文）。GitHub Release 上的同名文件因平台限制会显示为 ASCII 名（去掉中文和括号），内容相同、SHA-256 一致。
+>
+> **v1.3 已免费（2026-12-23 起）**：见 [wangyunf/AURORAL-Nostalgia-v1.3](https://huggingface.co/wangyunf/AURORAL-Nostalgia-v1.3)（修复服饰 / 阴阳脸 + 质感升级，四档文件）。本仓库保留 v1.0 / v1.1（v1.2 为 1000 Buzz 付费版）。
 
 ## 视频教程 / Video tutorial
 
