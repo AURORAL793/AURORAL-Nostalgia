@@ -1,0 +1,96 @@
+name: sync-hf-v13
+
+# 把 v1.3 Release 的 4 个文件同步到 Hugging Face 仓库 wangyunf/AURORAL-Nostalgia-v1.3（保留中文原名）。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HF_REPO: wangyunf/AURORAL-Nostalgia-v1.3
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install huggingface_hub
+        run: python3 -m pip install --upgrade --quiet huggingface_hub
+
+      - name: Download v1.3 release assets from GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          dl() { # ascii outname sha256(lowercase)
+            echo "== $2 ($3)"
+            curl -fL --retry 5 --retry-delay 5 --retry-all-errors \
+              "https://github.com/AURORAL793/AURORAL-Nostalgia-v1.3/releases/download/v1.3/$1" -o "out/$2"
+            size=$(stat -c%s "out/$2")
+            actual=$(sha256sum "out/$2" | awk '{print tolower($1)}')
+            echo "   size=$size sha=$actual"
+            [ "$actual" = "$3" ] || { echo "::error::sha mismatch $2"; exit 1; }
+          }
+          dl krea2_auroraNostalgia-AURORAL-1.3.safetensors krea2_auroraNostalgia-AURORAL-1.3.safetensors dc87705d07c57dab54591730e9dd5671f24e39d568625eae3170aa49ec89ce4f
+          dl krea2_auroraNostalgia-AURORAL-1.3_r64.safetensors krea2_auroraNostalgia-AURORAL-1.3_r64.safetensors ee9cb6a9d137d3d62e4041c0020ee5d5f0a2a27cad136eae3f716eabbd15adba
+          dl krea2_auroraNostalgia-AURORAL-1.3_r32.safetensors krea2_auroraNostalgia-AURORAL-1.3_r32.safetensors a4134fc0b6ff4efdc8fd7b0d89338da7b8ed64cfd1d638a6acf3fd195019171a
+          dl krea2_auroraNostalgia-AURORAL-1.3_r16.safetensors krea2_auroraNostalgia-AURORAL-1.3_r16.safetensors 92e512e5c7095d39e9f31f73c738e4f720f83e01816c8f9cf1845b1ea4cc3a7c
+          ls -l out
+
+      - name: Rename to original Civitai filenames (Chinese)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          mapping = {
+              "krea2_auroraNostalgia-AURORAL-1.3.safetensors": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3.safetensors",
+              "krea2_auroraNostalgia-AURORAL-1.3_r64.safetensors": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3_r64.safetensors",
+              "krea2_auroraNostalgia-AURORAL-1.3_r32.safetensors": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3_r32.safetensors",
+              "krea2_auroraNostalgia-AURORAL-1.3_r16.safetensors": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3_r16.safetensors",
+          }
+          for src, dst in mapping.items():
+              p = os.path.join("out", src)
+              if os.path.exists(p):
+                  os.rename(p, os.path.join("out", dst))
+                  print("renamed", dst)
+          PY
+          ls -l out
+
+      - name: Upload to Hugging Face
+        shell: bash
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          token = os.environ["HF_TOKEN"]
+          repo = os.environ["HF_REPO"]
+          api = HfApi(token=token)
+          api.create_repo(repo_id=repo, repo_type="model", exist_ok=True)
+          api.upload_file(path_or_fileobj="hf_v13/README.md", path_in_repo="README.md",
+                          repo_id=repo, repo_type="model", commit_message="docs: v1.3 model card (free)")
+          api.upload_file(path_or_fileobj="hf_v13/config.json", path_in_repo="config.json",
+                          repo_id=repo, repo_type="model", commit_message="meta: config.json")
+          info = api.repo_info(repo_id=repo, repo_type="model", files_metadata=True)
+          sizes = {}
+          for s in info.siblings or []:
+              sz = getattr(s, "size", None)
+              if sz:
+                  sizes[s.rfilename] = sz
+          for name in sorted(os.listdir("out")):
+              if not name.endswith(".safetensors"):
+                  continue
+              path = os.path.join("out", name)
+              if sizes.get(name) == os.path.getsize(path):
+                  print("skip (exists)", name)
+                  continue
+              print("upload", name, os.path.getsize(path))
+              api.upload_file(path_or_fileobj=path, path_in_repo=name,
+                              repo_id=repo, repo_type="model", commit_message=f"add {name}")
+          print("--- files ---")
+          print("\n".join(api.list_repo_files(repo, repo_type="model")))
+          PY
