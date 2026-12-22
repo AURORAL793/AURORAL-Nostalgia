@@ -1,0 +1,8 @@
+{
+  "_name_or_path": "wangyunf/AURORAL-Nostalgia-v1.3",
+  "library_name": "diffusers",
+  "pipeline_tag": "text-to-image",
+  "base_model": "krea2",
+  "tags": ["lora", "krea2", "text-to-image", "comfyui", "v1.3"],
+  "note": "ComfyUI / Krea 2 LoRA weights (v1.3). The library_name tag only enables Hugging Face download counting for the top-level .safetensors files; these are not diffusers pipeline weights and cannot be loaded with DiffusionPipeline."
+}
