@@ -58,7 +58,7 @@ v1.3: outfit / split-face lighting fixes and cleaner, more orderly image quality
 v1.0 / v1.1 / v1.3 are free. v1.2 is the paid version — the same channels are listed on every platform:
 
 - **Civitai**: <https://civitai.com/models/3001800> (1000 Buzz)
-- **Store (recommended)**: <https://auroral.wsells.com/> (Alipay / WeChat Pay, easier file delivery)
+- **Store (recommended)**: <https://auroral.wsells.com/> (Alipay, easier file delivery)
 - **Xiaohongshu / RED (search "云霄天宫")**: <https://xhslink.com/o/4DNdcv0H70L>
 - **Taobao**: <https://item.taobao.com/item.htm?ft=t&id=1107022692561>
 - **Direct from the author**: message [@qingjiubenqing](https://civitai.com/user/qingjiubenqing) on Civitai, or QQ / email 1907927628@qq.com
