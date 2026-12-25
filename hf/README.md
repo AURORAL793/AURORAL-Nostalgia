@@ -35,7 +35,7 @@ A Krea 2 LoRA that layers **cinematic light + a vintage film grade** over your i
 
 ## 文件 / Files
 
-每个版本 4 个档位，**只加载一个**；rank128 是完整权重（官方样图用它生成）。
+每个版本 4 个档位，**只加载一个**；**推荐下载 rank128（完整权重，画质最好）**（官方样图用它生成）。
 
 | 版本 | 档位 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- | --- | --- |
