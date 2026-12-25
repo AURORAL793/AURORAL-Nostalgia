@@ -1,0 +1,96 @@
+name: sync-hf-mist
+
+# 把 极光雾梦 的 GitHub Release 4 个文件同步到 Hugging Face 仓库 wangyunf/AURORAL-Mist（保留中文原名）。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HF_REPO: wangyunf/AURORAL-Mist
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install huggingface_hub
+        run: python3 -m pip install --upgrade --quiet huggingface_hub
+
+      - name: Download Mist release assets from GitHub
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          dl() { # ascii sha256(lowercase)
+            echo "== $1"
+            curl -fL --retry 5 --retry-delay 5 --retry-all-errors \
+              "https://github.com/AURORAL793/AURORAL-Mist/releases/download/v1.0/$1" -o "out/$1"
+            size=$(stat -c%s "out/$1")
+            actual=$(sha256sum "out/$1" | awk '{print tolower($1)}')
+            echo "   size=$size sha=$actual"
+            [ "$actual" = "$2" ] || { echo "::error::sha mismatch $1"; exit 1; }
+          }
+          dl krea2_auroraMist-AURORAL-1.0_r128.safetensors f40201d93cfcc04d3736aeb0d6ad762ce19a9698ac7b0cfb1910b3906d67dc9e
+          dl krea2_auroraMist-AURORAL-1.0_r64.safetensors 021d50ae04bd5dbf4716e23e0b7300d2c9a8ec36d26d18b22d30f147350a876b
+          dl krea2_auroraMist-AURORAL-1.0_r32.safetensors e0aa5abe4fe643c04e434abd09c352dc7d58ace3a1340c8f243aa32b2b143aaa
+          dl krea2_auroraMist-AURORAL-1.0_r16.safetensors 14b28eac7241201a43118447afdc1cd7523d51f3feca2fb59663f34717698b30
+          ls -l out
+
+      - name: Rename to original Civitai filenames (Chinese)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          mapping = {
+              "krea2_auroraMist-AURORAL-1.0_r128.safetensors": "krea2_auroraMist(极光雾梦)-AURORAL-1.0_r128.safetensors",
+              "krea2_auroraMist-AURORAL-1.0_r64.safetensors": "krea2_auroraMist(极光雾梦)-AURORAL-1.0_r64.safetensors",
+              "krea2_auroraMist-AURORAL-1.0_r32.safetensors": "krea2_auroraMist(极光雾梦)-AURORAL-1.0_r32.safetensors",
+              "krea2_auroraMist-AURORAL-1.0_r16.safetensors": "krea2_auroraMist(极光雾梦)-AURORAL-1.0_r16.safetensors",
+          }
+          for src, dst in mapping.items():
+              p = os.path.join("out", src)
+              if os.path.exists(p):
+                  os.rename(p, os.path.join("out", dst))
+                  print("renamed", dst)
+          PY
+          ls -l out
+
+      - name: Upload to Hugging Face
+        shell: bash
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          token = os.environ["HF_TOKEN"]
+          repo = os.environ["HF_REPO"]
+          api = HfApi(token=token)
+          api.create_repo(repo_id=repo, repo_type="model", exist_ok=True)
+          api.upload_file(path_or_fileobj="hf_mist/README.md", path_in_repo="README.md",
+                          repo_id=repo, repo_type="model", commit_message="docs: AURORAL Mist 1.0 model card (free)")
+          api.upload_file(path_or_fileobj="hf_mist/config.json", path_in_repo="config.json",
+                          repo_id=repo, repo_type="model", commit_message="meta: config.json")
+          info = api.repo_info(repo_id=repo, repo_type="model", files_metadata=True)
+          sizes = {}
+          for s in info.siblings or []:
+              sz = getattr(s, "size", None)
+              if sz:
+                  sizes[s.rfilename] = sz
+          for name in sorted(os.listdir("out")):
+              if not name.endswith(".safetensors"):
+                  continue
+              path = os.path.join("out", name)
+              if sizes.get(name) == os.path.getsize(path):
+                  print("skip (exists)", name)
+                  continue
+              print("upload", name, os.path.getsize(path))
+              api.upload_file(path_or_fileobj=path, path_in_repo=name,
+                              repo_id=repo, repo_type="model", commit_message=f"add {name}")
+          print("--- files ---")
+          print("\n".join(api.list_repo_files(repo, repo_type="model")))
+          PY
