@@ -32,7 +32,7 @@ Each version ships **4 rank tiers** (identical usage, different LoRA rank — **
 | v1.0 | rank32 | `krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors` | 218 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.0/krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors) |
 | v1.0 | rank16 | `krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors` | 109 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.0/krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors) |
 
-**Which tier?** rank128 for large images / close-ups; rank64 for everyday use (visually near-identical); rank32 for low VRAM / batches; rank16 for drafts. All four have the same strength — set `strength_model` to 1.0. Full SHA-256 and verification guide: [docs/en/checksums.md](docs/en/checksums.md).
+**Which tier?** **rank128 recommended** (full weights, best quality); rank64 half the size (visually near-identical); rank32 for low VRAM / batches; rank16 for drafts. All four have the same strength — set `strength_model` to 1.0. Full SHA-256 and verification guide: [docs/en/checksums.md](docs/en/checksums.md).
 
 > GitHub replaces non-ASCII characters and parentheses in release asset names with `.`, so the releases use ASCII filenames. The bytes are **identical** to the Civitai originals (SHA-256 verified one by one). Rename after download if you prefer the original `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`.
 
@@ -128,8 +128,8 @@ Each version ships four tiers with identical usage — only the LoRA rank (size 
 
 | Tier | Size | Notes |
 | --- | --- | --- |
-| rank128 | 872 MB | Full weights, included in this repo; best for large images / close-ups |
-| rank64 | 436 MB | Everyday pick, half the size, visually near-identical |
+| rank128 | 872 MB | **Recommended** — full weights, included in this repo; best quality |
+| rank64 | 436 MB | Half the size, visually near-identical |
 | rank32 | 218 MB | Low VRAM / batch generation, slightly softer detail |
 | rank16 | 109 MB | Smallest, style skeleton, for drafts |
 
